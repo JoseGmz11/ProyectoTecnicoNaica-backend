@@ -4,6 +4,9 @@ import { AppService } from './app.service';
 import { ConfigModule, ConfigService } from '@nestjs/config'
 import { TypeOrmModule } from '@nestjs/typeorm'
 import { DB_DATABASE, DB_HOST, DB_PASSWORD, DB_PORT, DB_USER } from './config/constants';
+import { ClienteModule } from './cliente/cliente.module';
+import { FacturaModule } from './factura/factura.module';
+import { MovimientoModule } from './movimiento/movimiento.module';
 
 @Module({
   imports: [
@@ -27,6 +30,12 @@ import { DB_DATABASE, DB_HOST, DB_PASSWORD, DB_PORT, DB_USER } from './config/co
       }),
       inject: [ConfigService],
     }),
+
+    ClienteModule,
+
+    FacturaModule,
+
+    MovimientoModule,
   ],
   controllers: [AppController],
   providers: [AppService],
