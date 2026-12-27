@@ -1,6 +1,6 @@
 import { PrimaryGeneratedColumn, Column, Entity, ManyToOne, OneToMany, JoinColumn, CreateDateColumn, Check } from 'typeorm';
 import { Cliente } from '../../cliente/entities/cliente.entity';
-import { Movimiento } from 'src/movimiento/entities/movimiento.entity';
+import { Movimiento } from '../../movimiento/entities/movimiento.entity';
 
 @Entity({ name: 'facturas' })
 @Check( ' "total" > 0 ' )

@@ -2,7 +2,7 @@ import { BadRequestException, ConflictException, Injectable, NotFoundException }
 import { CreateMovimientoDto } from './dto/create-movimiento.dto';
 import { Movimiento, TipoMovimiento } from './entities/movimiento.entity';
 import { DataSource } from 'typeorm';
-import { Factura } from 'src/factura/entities/factura.entity';
+import { Factura } from '../factura/entities/factura.entity';
 
 @Injectable()
 export class MovimientoService {

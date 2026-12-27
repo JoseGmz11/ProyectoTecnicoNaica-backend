@@ -4,8 +4,7 @@ import { UpdateFacturaDto } from './dto/update-factura.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Factura } from './entities/factura.entity';
 import { Repository } from 'typeorm';
-import { TipoMovimiento } from 'src/movimiento/dto/create-movimiento.dto';
-import { Movimiento } from 'src/movimiento/entities/movimiento.entity';
+import { Movimiento, TipoMovimiento } from 'src/movimiento/entities/movimiento.entity';
 
 @Injectable()
 export class FacturaService {
