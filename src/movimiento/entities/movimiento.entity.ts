@@ -1,6 +1,10 @@
 import { PrimaryGeneratedColumn, Column, Entity, CreateDateColumn, ManyToOne, OneToOne, JoinColumn, Check } from 'typeorm';
 import { Factura } from '../../factura/entities/factura.entity';
-import { TipoMovimiento } from '../dto/create-movimiento.dto';
+
+export enum TipoMovimiento {
+  ABONO = 'ABONO',
+  REVERSO = 'REVERSO',
+}
 
 @Entity({ name: 'movimientos' })
 @Check(' "monto" > 0 ')
