@@ -23,8 +23,19 @@ $ npm run start:dev
 ```
 
 ### PRUEBAS
+- Todas las pruebas:
 
--Correr las pruebas automatizadas de las reglas 3, 4 y 6:
+```bash
+$ npm run test
+```
+
+- Correr prueba automatizada de la 1:
+
+```bash
+$ npm run test -- factura.service.spec.ts
+```
+
+- Correr las pruebas automatizadas de las reglas 3, 4, 5, 6 y 7:
 
 ```bash
 $ npm run test -- movimiento.service.spec.ts
