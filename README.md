@@ -1,98 +1,81 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+### INSTALACIÓN, EJECUCIÓN Y PRUEBA DEL PROYECTO (backend)
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+1. Requisitos:
+- Node.js (v18 o superior)
+- PostgreSQL instalado y en ejecución
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
-
-## Description
-
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
-
-## Project setup
+2. Clonar el repositorio e instalar dependencias:
 
 ```bash
+git clone [https://github.com/JoseGmz11/ProyectoTecnicoNaica-backend.git](https://github.com/JoseGmz11/ProyectoTecnicoNaica-backend.git)
+
+$ cd ProyectoTecnicoNaica-backend
+
 $ npm install
 ```
 
-## Compile and run the project
+3. Configurar variables de entorno .env (ver archivo `.env.example`).
 
+4. Ejecutar el proyecto:
+	
 ```bash
-# development
-$ npm run start
-
-# watch mode
 $ npm run start:dev
-
-# production mode
-$ npm run start:prod
 ```
 
-## Run tests
+### PRUEBAS
+
+-Correr las pruebas automatizadas de las reglas 3, 4 y 6:
 
 ```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
+$ npm run test -- movimiento.service.spec.ts
 ```
 
-## Deployment
+### MODELO DE BASE DE DATOS
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+```mermaid
+erDiagram
+    CLIENTES ||--o{ FACTURAS : "tiene"
+    FACTURAS ||--o{ MOVIMIENTOS : "registra"
+    MOVIMIENTOS |o--o| MOVIMIENTOS : "revierte"
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+    CLIENTES {
+        int id PK
+        string nombre
+        string telefono
+        string correo
+    }
+    FACTURAS {
+        int id PK
+        string concepto
+        bigint total
+        int cliente_id FK
+    }
+    MOVIMIENTOS {
+        int id PK
+        enum tipo
+        bigint monto
+        int movimiento_origen_id FK
+        int factura_id FK
+    }
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+### USO DE IA
 
-## Resources
+- La herramienta de IA que utilicé fue Gemini (Helium), principalmente para realizar consultas breves sobre el manejo de peticiones simultáneas y cómo evitarlas mediante bloqueos pesimistas ( `lock: {mode: 'pessimistic_write'}` ). 
+- Además me apoyé para la configuración de TypeORM con PostgreSQL y en la implementación de las pruebas automatizadas con Jest para validar las reglas de negocio.
+- Finalmente la utilicé para obtener contexto acerca del framework de Next.js, me ayudó en el consumo de la API del backend y por último a aplicar un diseño sencillo usando clases de Tailwind CSS.
+- **Algo que rechacé de la IA:** Rechacé la estructura de carpetas inicial para el frontend, en lugar de colocar la lista directamente en la raíz, dejé `page.tsx` y `layout.tsx` como contenedores principales de la aplicación y creé la carpeta `facturas/` con `facturas/page.tsx` (lista de facturas) y `facturas/[id]/page.tsx` (detalle con historial de movimientos y formulario de abono), con el objetivo de familiarizarme con la modularización por rutas en Next.js. 
 
-Check out a few resources that may come in handy when working with NestJS:
+### DECISIONES PRICIPALES QUE TOMÉ
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+- Decidí agregar la entidad 'Cliente' sin exponer operaciones CRUD, en su lugar, implementé el método `seedClientes` para poblar automáticamente la base de datos con 3 clientes ficticios. Esto permite cumplir con la regla de negocio 1 (*una factura tiene cliente, concepto y total*). Al registrar una factura se almacena la llave foránea (`cliente_id`), de modo que al consultarlas se devuelven junto con el objeto `cliente` y sus datos asociados.
+- Declaré los campos `monto`, `saldo` y `total` como `bigint` para guardar los valores en centavos y garantizar cálculos exactos sin problemas de redondeo. 
 
-## Support
+### ¿qué pasa si llegan dos abonos a la misma factura al mismo tiempo?
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+- **RESPUESTA**: Al llegar el registro a la misma vez de los dos abonos se realiza la validación si el monto del abono es mayor al saldo, al ser falso ambos, insertan su respectivo movimiento, dando un resultado corrupto, el la base de datos quedan registrados ambos abonos dejando el saldo incorrecto.
 
-## Stay in touch
+### Lo que quedó pendiente y lo que mejorarías con más tiempo
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+- Implemertar filtros que permitan buscar facturas por cliente o por estado, agregaría un estado a la factura (pendiente/liquidado).
+- Agregar vistas para dar de alta clientes y facturas desde la interfaz web.
