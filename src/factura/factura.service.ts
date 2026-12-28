@@ -1,11 +1,10 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { CreateFacturaDto } from './dto/create-factura.dto';
-import { UpdateFacturaDto } from './dto/update-factura.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Factura } from './entities/factura.entity';
 import { Repository } from 'typeorm';
-import { Movimiento, TipoMovimiento } from 'src/movimiento/entities/movimiento.entity';
-import { Cliente } from 'src/cliente/entities/cliente.entity';
+import { Movimiento, TipoMovimiento } from '../movimiento/entities/movimiento.entity';
+import { Cliente } from '../cliente/entities/cliente.entity';
 
 @Injectable()
 export class FacturaService {
@@ -25,6 +24,10 @@ export class FacturaService {
       throw new NotFoundException(
         `No se encontró el cliente con id: ${createFacturaDto.clienteId}`,
       );
+    }
+
+    if (createFacturaDto.total <= 0) {
+      throw new BadRequestException('El total de la factura debe ser mayor a cero');
     }
 
     const factura = this.facturaRepository.create({
