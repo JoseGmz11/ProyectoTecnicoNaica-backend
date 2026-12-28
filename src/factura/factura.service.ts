@@ -5,17 +5,41 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Factura } from './entities/factura.entity';
 import { Repository } from 'typeorm';
 import { Movimiento, TipoMovimiento } from 'src/movimiento/entities/movimiento.entity';
+import { Cliente } from 'src/cliente/entities/cliente.entity';
 
 @Injectable()
 export class FacturaService {
   constructor(
     @InjectRepository(Factura)
     private readonly facturaRepository: Repository<Factura>,
+    @InjectRepository(Cliente)
+    private readonly clienteRepository: Repository<Cliente>,
   ) {}
 
-  async create(createFacturaDto: CreateFacturaDto): Promise<Factura> {
-    const factura = this.facturaRepository.create(createFacturaDto);
-    return await this.facturaRepository.save(factura);
+  async create(createFacturaDto: CreateFacturaDto) {
+    const cliente = await this.clienteRepository.findOne({
+      where: { id: createFacturaDto.clienteId },
+    });
+
+    if (!cliente) {
+      throw new NotFoundException(
+        `No se encontró el cliente con id: ${createFacturaDto.clienteId}`,
+      );
+    }
+
+    const factura = this.facturaRepository.create({
+      concepto: createFacturaDto.concepto,
+      total: createFacturaDto.total,
+      cliente,
+    });
+
+    const guardada = await this.facturaRepository.save(factura);
+
+    return {
+      ...guardada,
+      total: Number(guardada.total),
+      saldo: Number(guardada.total),
+    };
   }
   
   //Lista de facturas con su saldo
